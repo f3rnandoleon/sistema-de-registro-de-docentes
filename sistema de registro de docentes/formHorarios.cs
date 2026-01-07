@@ -746,11 +746,15 @@ namespace sistema_de_registro_de_docentes
 
         private void carreraBox_SelectedIndexChanged(object sender, EventArgs e)
         {
-            string carreraSeleccionada = carreraBox.SelectedItem?.ToString();
-            if (string.IsNullOrEmpty(carreraSeleccionada)) return;
+            if (carreraBox.SelectedItem != null)
+            {
+                string carreraSeleccionada = carreraBox.SelectedItem?.ToString();
+                if (string.IsNullOrEmpty(carreraSeleccionada)) return;
 
-            MostrarHorariosPorCarrera(carreraSeleccionada);
-            ActualizarComboBoxes(carreraSeleccionada);
+                MostrarHorariosPorCarrera(carreraSeleccionada);
+                ActualizarComboBoxes(carreraSeleccionada);
+            }
+            
         }
         private void MostrarHorariosPorCarrera(string carrera)
         {
@@ -813,11 +817,13 @@ namespace sistema_de_registro_de_docentes
         }
         private void ActualizarComboBoxes(string carrera)
         {
-            var semestres = horariosPorCarrera[carrera].Keys.OrderBy(s => s).ToList();
-            semestreBox.DataSource = semestres;
+
+            
 
             comboBoxDocente.DataSource = null;
             comboBoxMateria.DataSource = null;
         }
+
+
     }
 }
